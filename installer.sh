@@ -1,8 +1,4 @@
 #!/bin/bash
-apt-get update && apt-get install -y fail2ban nftables
-
-systemctl enable fail2ban
-systemctl start fail2ban
 
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -14,11 +10,22 @@ fi
 
 echo "=== Début de l'insatllation de l'environnement Chiffres & Co ==="
 
+apt-get update && apt-get install -y fail2ban nftables
+
 echo "[+] Création des comptes, groupes, dossiers et ACL"
 chmod +x "$DIR/creer_comptes.sh" 
 "$DIR/creer_comptes.sh"
 
 echo "[+] Configuration de la sécurité (SSH, Nftables, Fail2ban).."
+sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sed -i 's/^#\?PermitRootLogin .*/PermitRootLogin no/' /etc/ssh/sshd_config
+sed -i 's/^#\?MaxAuthTries .*/MaxAuthTries 4/' /etc/ssh/sshd_config
+
+if ! grep -q "^AllowGroups" /etc/ssh/sshd_config; then
+  echo "AllowGroups acces_ssh" >> /etc/ssh/sshd_config
+fi
+systemctl restart ssh || systemctl restart sshd
+echo "[+] Configuration de Nftables et Fail2ban"
 
 cat << 'EOF' > /etc/nftables.conf
 
@@ -39,7 +46,6 @@ table inet filter {
 }
 EOF
 
-systemctl restart ssh 
 systemctl enable --now nftables
 systemctl restart nftables
 systemctl enable --now fail2ban
@@ -64,6 +70,11 @@ EOF
 echo "[+] Configuration des sauvegardes..."
 mkdir -p /mnt/second_disque/sauvegardes
 chmod 700 /mnt/second_disque/sauvegardes
+
+if [ -f "$DIR/sauvegarde.sh" ]; then
+  cp "$DIR/sauvegarde.sh" /usr/local/bin/sauvegarde.sh
+  chmod +x /usr/local/bin/sauvegarde.sh
+fi
 
 if ! crontab -l 2>/dev/null | grep -q "sauvegarde.sh"; then
     (crontab -l 2>/dev/null; echo "0 2 * * * /usr/local/bin/sauvegarde.sh") | crontab -
