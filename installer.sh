@@ -1,4 +1,8 @@
 #!/bin/bash
+apt-get update && apt-get install -y fail2ban nftables
+
+systemctl enable fail2ban
+systemctl start fail2ban
 
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
