@@ -76,8 +76,7 @@ if [ -f "$DIR/sauvegarde.sh" ]; then
   chmod +x /usr/local/bin/sauvegarde.sh
 fi
 
-if ! crontab -l 2>/dev/null | grep -q "sauvegarde.sh"; then
-    (crontab -l 2>/dev/null; echo "0 2 * * * /usr/local/bin/sauvegarde.sh") | crontab -
-fi
+  echo "0 2 * * * root /usr/local/bin/sauvegarde.sh" > /etc/cron.d/sauvegarde_chiffres
+  chmod 644 /etc/cron.d/sauvegarde_chiffres
 
 echo "=== Installation terminée avec succès ! ==="
