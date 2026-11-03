@@ -8,13 +8,15 @@ if [ "$EUID" -ne 0 ]; then
   exit 1
 fi
 
-echo "=== Début de l'insatllation de l'environnement Chiffres & Co ==="
+echo "=== Début de l'installation de l'environnement Chiffres & Co ==="
 
 apt-get update && apt-get install -y fail2ban nftables
 
 echo "[+] Création des comptes, groupes, dossiers et ACL"
-chmod +x "$DIR/creer_comptes.sh" 
-"$DIR/creer_comptes.sh"
+if [ -f "$DIR/creer_comptes.sh" ]; then
+  chmod +x "$DIR/creer_comptes.sh" 
+  bash "$DIR/creer_comptes.sh"
+fi
 
 echo "[+] Configuration de la sécurité (SSH, Nftables, Fail2ban).."
 sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config
