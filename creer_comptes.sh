@@ -1,6 +1,7 @@
 #!/bin/bash
+DIR="$(cd "$(dirname "$0")" && pwd)"
 while IFS=';' read -r login nom groupe_principal groupes_secondaires; do
-    [ "$login" = "login" ] && continue
+    [ "$login" = "login" ] || [ -z "$login" ] || [ -z "$groupe_principal" ] && continue
     if ! getent group "$groupe_principal" >/dev/null; then
         sudo groupadd "$groupe_principal"
     fi
@@ -10,5 +11,5 @@ while IFS=';' read -r login nom groupe_principal groupes_secondaires; do
     if [ -n "$groupes_secondaires" ]; then
         sudo usermod -aG "$groupes_secondaires" "$login"
     fi
-done < ~/projet/comptes.csv
+done < "$DIR/comptes.csv"
 
