@@ -30,7 +30,7 @@ echo "    Lancement des tests de conformité    "
 echo "========================================="
 
 test_C1() {
-  if id dev1 &>/dev/null && id com1 &>/dev/null && id support &>/dev/null; then
+  if id jdupont &>/dev/null && id lbernard &>/dev/null && id rhardy &>/dev/null && id cthomas &>/dev/null && id dboss &>/dev/null && id cpetit &>/dev/null && id dchief &>/dev/null && id rhand &>/dev/null; then
     ok "C1" "Tous les utilisateurs du fichier comptes.csv sont créés"
   else
     ko "C1" "Certains comptes utilisateurs sont manquants"
@@ -38,10 +38,10 @@ test_C1() {
 }
 
 test_C2() {
-  if [ -d "/srv/projets" ] && getfacl /srv/projets 2>/dev/null | grep -q "group:developpeurs:rwx"; then
-    ok "C2" "L'arborescence /srv et les ACL pour les développeurs incorrectes"
+  if [ -d "/srv/dossiers_clients" ] && getfacl /srv/dossiers_clients 2>/dev/null | grep -q "group:comptables:rwx"; then
+    ok "C2" "L'arborescence /srv et les ACL pour le cabinet Chiffres & Co sont correctes"
   else
-    ko "C2" "Dossier /srv/projets manquant ou ACL développeurs incorrectes"
+    ko "C2" "Dossier /srv/dossiers_clients manquant ou ACL comptables incorrectes"
   fi
 }
 
@@ -68,21 +68,21 @@ test_C4() {
 }
 
 test_C5() {
- 
-  if ! sudo -u com1 ls /srv/projets >/dev/null 2>&1; then
- 
-  
-    ok "C5" "Sécurité active :le commercial est bloqué"
+
+  if ! sudo -u dchief ls /srv/dossiers_clients >/dev/null 2>&1; then
+
+
+    ok "C5" "Sécurité active :le stagiaire est bloqué sur les dossiers clients"
   else
-    ko "C5" "Faille : le commercial à réussi à accéder à /srv/projets !"
+    ko "C5" "Faille : le stagiaire à réussi à accéder à /srv/dossiers_clients !"
   fi
 }
 
 test_C6() {
-    if ! sudo -u dev1 -n sudo -l >/dev/null 2>&1; then
-        ok "C6" "Droits privilégiés correctement refusés pour dev1"
+    if ! sudo -l  -U jdupont 2>/dev/null | grep -q "ALL"; then
+        ok "C6" "Droits privilégiés correctement refusés pour jdupont"
     else
-        ko "C6" "Faille de sécurité : dev1 peut utiliser sudo sans autorisation"
+        ko "C6" "Faille de sécurité : jdupont peut utiliser sudo sans autorisation"
     fi
 }
 
@@ -135,18 +135,18 @@ test_S6() {
 }
 
 test_S7() {
-     if ! sudo -u com1 ls /home/dev1 >/dev/null 2>&1; then
+     if ! sudo -u jdupont ls /home/rhandy >/dev/null 2>&1; then
          ok "S7" "Accès utilisateurs dans /home correctement refusé"
      else
-         ko "S7" "Faille : com1 a réussi à lire le dossier /homme/dev1"
+         ko "S7" "Faille : jdupont a réussi à lire le dossier /homme/rhandy"
      fi
 }
 
 test_S8() {
-     if ! sudo - u dev1 cat /etc/shadow >/dev/null 2>&1; then
+     if ! sudo - u jdupont cat /etc/shadow >/dev/null 2>&1; then
          ok "S8" "Refus d'accès à /etc/shadow pour les comptes non root OK"
      else
-         ko "S8" "Faille critique : dev1 peut lire /etc/shadow !"
+         ko "S8" "Faille critique : jdupont peut lire /etc/shadow !"
      fi
 }
 
