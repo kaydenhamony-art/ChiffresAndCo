@@ -1,5 +1,6 @@
 #!/bin/bash
 
+DIR="$(cd "$(dirname "$0")" && pwd)"
 if [ "$EUID" -ne 0 ]; then
   echo "[Erreur] Ce script doit être exécuté en root (via sudo)."
   exit 1
@@ -191,7 +192,7 @@ test_D1() {
 }
 
 test_B1() {
-  if [ -x "/home/kayden/projet/sauvegarde.sh" ]; then
+  if [ -x "/usr/local/bin/sauvegarde.sh" ] || [ -x "$DIR/sauvegarde.sh" ]; then
     ok "B1" "Script de sauvegarde sauvegarde.sh présent et exécutable"
   else 
     ko "B1" "Script sauvegarde.sh absent ou non exécutable"
@@ -199,7 +200,10 @@ test_B1() {
 }
 
 test_B2() {
-  if grep -q "rsync" /home/kayden/projet/sauvegarde.sh 2>/dev/null; then
+  local script_path="/usr/local/bin/sauvegarde.sh"
+  [ -f "$script_path" ] || script_path="$DIR/sauvegarde.sh"
+
+  if grep -q "rsync" "$script_path" 2>/dev/null; then
     ok "B2" "Sauvegarde rsync configurée avec gestion des versions"
   else
     ko "B2" "Incompatibilité rsync dans le script de sauvegarde"
@@ -221,7 +225,7 @@ test_B3() {
 }
 
 test_B4() {
-  if [ -f "/home/kayden/projet/RESTAURATION.md" ]; then
+  if [ -f "$DIR/RESTAURATION.md" ]; then
     ok "B4" "Procédure de restauration RESTAURATION.md présente"
   else
     ko "B4" "Fichier RESTAURATION.md manquant"

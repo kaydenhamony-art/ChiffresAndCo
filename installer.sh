@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
 
 if [ "$EUID" -ne 0 ]; then
   echo "[ERREUR] Ce script doit être lancé en root (via sudo)."
@@ -10,8 +11,8 @@ fi
 echo "=== Début de l'insatllation de l'environnement Chiffres & Co ==="
 
 echo "[+] Création des comptes, groupes, dossiers et ACL"
-chmod +x /home/kayden/projet/creer_comptes.sh
-/home/kayden/projet/creer_comptes.sh
+chmod +x "$DIR/creer_comptes.sh" 
+"$DIR/creer_comptes.sh"
 
 echo "[+] Configuration de la sécurité (SSH, Nftables, Fail2ban).."
 
@@ -41,7 +42,7 @@ systemctl enable --now fail2ban
 systemctl restart fail2ban
 
 echo "[+] Sécurisation de analyse_logs.sh et droits sudo pour support..."
-cp /home/kayden/projet/analyse_logs.sh /usr/local/bin/analyse_logs.sh
+cp "$DIR/analyse_logs.sh" /usr/local/bin/analyse_logs.sh
 chown root:root /usr/local/bin/analyse_logs.sh
 chmod 700 /usr/local/bin/analyse_logs.sh
 
@@ -61,7 +62,7 @@ mkdir -p /mnt/second_disque/sauvegardes
 chmod 700 /mnt/second_disque/sauvegardes
 
 if ! crontab -l 2>/dev/null | grep -q "sauvegarde.sh"; then
-    (crontab -l 2>/dev/null; echo "0 2 * * * /home/kayden/projet/sauvegarde.sh") | crontab -
+    (crontab -l 2>/dev/null; echo "0 2 * * * /usr/local/bin/sauvegarde.sh") | crontab -
 fi
 
 echo "=== Installation terminée avec succès ! ==="
