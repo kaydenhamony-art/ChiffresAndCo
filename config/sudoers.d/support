@@ -1,0 +1,1 @@
+support ALL=(root) NOPASSWD: /home/kayden/projet/analyse_logs.sh
