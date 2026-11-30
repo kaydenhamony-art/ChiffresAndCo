@@ -1,24 +1,22 @@
-Gestion et automatisation des accès et répertoires du cabinet comptable Chiffres & Co
+Chiffres & Co, Automatisation et Administration Système
 
-Répartis dans des groupes:
-Comptables
-RH
-Direction
-Stagiaire
+Scripts Bash d'administration système sous Debian pour la gestion automatisée des accès, des répertoires, des sauvegardes et de l'analyse de logs du cabinet comptable Chiffres & Co.
 
-Prérequis :
-Un système Debian 13,
-Un compte avec les privilèges root,
-Git installé
+Fonctionnalités
+- Gestion des utilisateurs et groupes : création automatisée des comptes (`Comptables`, `RH`, `Direction`, `Stagiaire`) à partir d'un fichier CSV.
+- Sécurisation des accès : attribution des permissions et cloisonnement des répertoires par service.
+- Maintenance et suivi : scripts de sauvegarde, de vérification d'intégrité et d'analyse des logs système.
 
-Comment installer:
+Prérequis
+- Système d'exploitation Debian 13
+- Compte disposant des privilèges `root` (ou `sudo`)
+- `git` installé
 
-git clone
+Installation et utilisation
 
-cd projet
-
+```bash
+git clone [https://github.com/kaydenhamony-art/ChiffresAndCo.git](https://github.com/kaydenhamony-art/ChiffresAndCo.git)
+cd ChiffresAndCo
 chmod +x *.sh
-
 sudo ./installer.sh
-
 sudo ./creer_comptes.sh
