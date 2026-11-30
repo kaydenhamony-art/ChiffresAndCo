@@ -15,7 +15,7 @@ Prérequis
 Installation et utilisation
 
 ```bash
-git clone [https://github.com/kaydenhamony-art/ChiffresAndCo.git](https://github.com/kaydenhamony-art/ChiffresAndCo.git)
+git clone https://github.com/kaydenhamony-art/ChiffresAndCo.git
 cd ChiffresAndCo
 chmod +x *.sh
 sudo ./installer.sh
