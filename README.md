@@ -10,6 +10,7 @@ Prérequis :
 Un système Debian 13,
 Un compte avec les privilèges root,
 Git installé
+
 Comment installer:
 git clone
 cd projet
