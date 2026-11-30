@@ -12,8 +12,13 @@ Un compte avec les privilèges root,
 Git installé
 
 Comment installer:
+
 git clone
+
 cd projet
+
 chmod +x *.sh
+
 sudo ./installer.sh
+
 sudo ./creer_comptes.sh
